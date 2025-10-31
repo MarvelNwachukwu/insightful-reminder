@@ -41,14 +41,15 @@ fn main() {
             if active_duration > active_reminder_threshold && idle_duration < 60 {
                 // Still active after threshold → remind
                 println!("Sending reminder after {} seconds active.", active_duration);
-                if let Err(e) = Notification::new()
+                match Notification::new()
                     .summary("Insightful Reminder")
                     .body("Hey Chief, Have you clocked in?")
                     .icon("clock")
                     .timeout(Timeout::Milliseconds(10000))
                     .show()
                 {
-                    eprintln!("Notification error: {:?}", e);
+                    Ok(_) => println!("Notification sent successfully"),
+                    Err(e) => eprintln!("Notification error: {:?}", e),
                 }
 
                 // Reset to avoid spamming
