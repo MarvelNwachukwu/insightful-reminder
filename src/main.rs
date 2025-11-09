@@ -44,6 +44,7 @@ fn main() {
                 match Notification::new()
                     .summary("Insightful Reminder")
                     .body("Hey Chief, Have you clocked in?")
+                    .appname("Insightful Reminder")
                     .icon("clock")
                     .timeout(Timeout::Milliseconds(10000))
                     .show()
